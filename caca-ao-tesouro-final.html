@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0D0D0D">
+<title>Caça ao Tesouro — Edição Especial</title>
+<style>
+/* ===== FONTE EMBUTIDA (sem depender do Google Fonts) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --dark: #0D0D0D;
+  --dark2: #1A1A1A;
+  --dark3: #252525;
+  --dark4: #303030;
+  --text: #F0EAD6;
+  --text-muted: #9A9080;
+  --accent: #8B3A62;
+  --accent2: #4A7FA5;
+  --green: #4CAF50;
+  --red: #E57373;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  font-family: 'Lato', Georgia, serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===================================================
+   SISTEMA DE TELAS
+=================================================== */
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ===================================================
+   TELA 0 — INTRO
+=================================================== */
+#s-intro {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: radial-gradient(ellipse at 50% 25%, #2a1a08 0%, #0D0D0D 65%);
+  position: relative;
+  overflow: hidden;
+}
+
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.star-dot {
+  position: absolute;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.08; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+.intro-inner { position: relative; max-width: 380px; width: 100%; }
+
+.intro-crown {
+  font-size: 3.8rem;
+  margin-bottom: 1rem;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.intro-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  color: var(--gold);
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+
+.intro-edition {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.gold-line {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+
+.intro-verse {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  max-width: 310px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.intro-ref {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 2.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #D4A843 0%, #8B6020 100%);
+  color: #0D0D0D;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 2.5rem;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(201,168,76,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+}
+.btn-primary:active { transform: scale(0.96); box-shadow: 0 2px 10px rgba(201,168,76,0.2); }
+
+/* ===================================================
+   TELA 1 — MAPA
+=================================================== */
+#s-map {
+  background: radial-gradient(ellipse at 50% 0%, #1c1505 0%, #0D0D0D 55%);
+  padding: 0;
+}
+
+.map-top {
+  text-align: center;
+  padding: 2rem 1.5rem 1rem;
+}
+
+.map-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.map-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+
+.progress-track {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 0.3rem;
+}
+.p-node {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(201,168,76,0.3);
+  background: var(--dark3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  transition: all 0.4s;
+  position: relative;
+  z-index: 1;
+}
+.p-node.done { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 700; }
+.p-node.treasure { background: var(--dark3); border-color: var(--gold); font-size: 0.9rem; }
+.p-node.treasure.done { background: #FFD700; }
+.p-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(201,168,76,0.15);
+  max-width: 30px;
+  transition: background 0.4s;
+}
+.p-line.done { background: var(--gold); }
+
+.levels-list {
+  flex: 1;
+  padding: 0.5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.lvl-card {
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.lvl-card:active { transform: scale(0.975); }
+.lvl-card.done { border-color: rgba(74,127,165,0.35); background: rgba(74,127,165,0.07); }
+.lvl-card.treasure-card { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.06); }
+.lvl-card.treasure-card.done { border-color: var(--gold); background: rgba(201,168,76,0.12); }
+
+.lvl-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C9A84C, #6B4A15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.lvl-card.done .lvl-icon { background: linear-gradient(135deg, var(--accent2), #1e4f70); }
+.lvl-card.treasure-card .lvl-icon { background: linear-gradient(135deg, #FFD700, #C9A84C); }
+
+.lvl-info { flex: 1; }
+.lvl-name { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 0.15rem; }
+.lvl-loc { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; }
+.lvl-arrow { font-size: 1.1rem; color: var(--text-muted); }
+.lvl-card.done .lvl-arrow { color: var(--accent2); }
+.lvl-card.treasure-card .lvl-arrow { color: var(--gold); }
+
+/* ===================================================
+   TELA 2 — NÍVEL
+=================================================== */
+#s-level {
+  background: var(--dark2);
+}
+
+.level-topbar {
+  background: var(--dark3);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 1.2rem 1.2rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.btn-back {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: transparent;
+  color: var(--gold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.btn-back:active { background: rgba(201,168,76,0.12); }
+
+.topbar-badge {
+  font-size: 0.68rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.15rem;
+}
+.topbar-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.level-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sec-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+}
+
+.verse-card {
+  background: linear-gradient(135deg, rgba(201,168,76,0.07), rgba(139,58,98,0.04));
+  border: 1px solid rgba(201,168,76,0.18);
+  border-left: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+}
+.verse-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+.verse-cite {
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-align: right;
+  letter-spacing: 0.1em;
+}
+
+.enc-card {
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+}
+.enc-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.riddle-card {
+  background: linear-gradient(135deg, rgba(139,58,98,0.1), rgba(74,127,165,0.07));
+  border: 1px solid rgba(139,58,98,0.25);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+}
+.riddle-text { font-size: 0.97rem; line-height: 1.75; color: var(--text); margin-bottom: 1.2rem; }
+
+.answer-label { display: block; font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+
+.answer-input {
+  width: 100%;
+  background: var(--dark2);
+  border: 1.5px solid rgba(201,168,76,0.22);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: 'Lato', sans-serif;
+  outline: none;
+  transition: border-color 0.25s;
+  -webkit-appearance: none;
+  margin-bottom: 0.7rem;
+}
+.answer-input:focus { border-color: var(--gold); }
+.answer-input.correct-input { border-color: var(--accent2); }
+.answer-input.wrong-input { border-color: var(--red); }
+
+.btn-verify {
+  width: 100%;
+  background: linear-gradient(135deg, #D4A843, #8B6020);
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem;
+  color: #0D0D0D;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s;
+  -webkit-appearance: none;
+}
+.btn-verify:active { transform: scale(0.97); }
+.btn-verify:disabled {
+  background: linear-gradient(135deg, #5a4a1a, #3a2a0a);
+  color: #6a5a2a;
+  cursor: default;
+}
+
+.feedback-box {
+  margin-top: 0.75rem;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: none;
+  text-align: center;
+}
+.feedback-box.show-correct {
+  display: block;
+  background: rgba(74,127,165,0.12);
+  border: 1px solid rgba(74,127,165,0.35);
+  color: #7EC8E3;
+}
+.feedback-box.show-wrong {
+  display: block;
+  background: rgba(229,115,115,0.1);
+  border: 1px solid rgba(229,115,115,0.3);
+  color: #FFAAAA;
+}
+
+/* ===================================================
+   TELA 3 — TESOURO
+=================================================== */
+#s-treasure {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1.5rem 3rem;
+  background: radial-gradient(ellipse at 50% 25%, #2a1700 0%, #0D0D0D 65%);
+  position: relative;
+  overflow: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.confetti-p {
+  position: absolute;
+  border-radius: 2px;
+  animation: cfall linear infinite;
+}
+@keyframes cfall {
+  0% { opacity: 1; transform: translateY(-30px) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+}
+
+.treasure-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.t-trophy {
+  font-size: 4.5rem;
+  margin-bottom: 0.8rem;
+  display: block;
+  animation: float 2.5s ease-in-out infinite;
+}
+.t-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+.t-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.t-verse-card {
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.22);
+  border-radius: 14px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+.t-message-card {
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 1.3rem;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--text);
+  text-align: left;
+  margin-bottom: 1.8rem;
+}
+.t-message-highlight {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+  display: block;
+  margin-top: 0.8rem;
+}
+.btn-back-map {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 50px;
+  padding: 0.8rem 2rem;
+  color: var(--gold);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-back-map:active { background: rgba(201,168,76,0.1); }
+
+/* ===================================================
+   TELA 4 — ADMIN (gerar QR Code)
+=================================================== */
+#s-admin {
+  background: var(--dark2);
+  align-items: center;
+  padding: 2rem 1.5rem;
+  gap: 1.2rem;
+  overflow-y: auto;
+}
+
+.admin-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  text-align: center;
+}
+.admin-desc { font-size: 0.85rem; color: var(--text-muted); text-align: center; max-width: 340px; line-height: 1.6; }
+
+.url-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--dark3);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+.url-label { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.url-input {
+  width: 100%;
+  background: var(--dark2);
+  border: 1.5px solid rgba(201,168,76,0.25);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  font-family: 'Lato', sans-serif;
+  margin-bottom: 0.7rem;
+}
+.url-input:focus { border-color: var(--gold); }
+.btn-genqr {
+  width: 100%;
+  background: linear-gradient(135deg, #D4A843, #8B6020);
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+}
+.qr-result {
+  width: 100%;
+  max-width: 440px;
+  background: var(--dark3);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+  display: none;
+}
+.qr-result.show { display: block; }
+.qr-result img { width: 200px; height: 200px; border-radius: 10px; background: #fff; padding: 8px; }
+.qr-url-display {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.instructions-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+.instructions-card h3 { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.8rem; }
+.step {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  align-items: flex-start;
+}
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-text { font-size: 0.83rem; color: var(--text); line-height: 1.55; }
+.step-text a { color: var(--gold); }
+.step-text strong { color: var(--gold-light); }
+
+/* ===================================================
+   ANIMAÇÕES DE ENTRADA
+=================================================== */
+.fade-in { animation: fadeIn 0.35s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* botão admin secreto */
+.admin-btn {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 50%;
+  color: rgba(201,168,76,0.4);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: all 0.2s;
+}
+.admin-btn:hover { background: rgba(201,168,76,0.2); color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TELA 0: INTRO
+============================================================ -->
+<div id="s-intro" class="screen active">
+  <div class="stars" id="stars-cont"></div>
+  <div class="intro-inner">
+    <span class="intro-crown">👑</span>
+    <h1 class="intro-title">Caça ao Tesouro<br>Edição Especial</h1>
+    <p class="intro-edition">Para uma mulher de Deus muito especial</p>
+    <div class="gold-line"></div>
+    <p class="intro-verse">"Porque eu sei os planos que tenho para vocês — planos de prosperidade e não de calamidade, planos de dar a vocês futuro e esperança."</p>
+    <p class="intro-ref">Jeremias 29:11</p>
+    <button class="btn-primary" onclick="goTo('map')">✨ Iniciar a Aventura</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TELA 1: MAPA
+============================================================ -->
+<div id="s-map" class="screen">
+  <div class="map-top">
+    <h2 class="map-title">🗺️ Sua Jornada</h2>
+    <p class="map-sub">Cinco pistas até o tesouro</p>
+    <div class="progress-track" id="progress-track"></div>
+  </div>
+  <div class="levels-list" id="levels-list"></div>
+</div>
+
+<!-- ============================================================
+     TELA 2: NÍVEL
+============================================================ -->
+<div id="s-level" class="screen">
+  <div class="level-topbar">
+    <button class="btn-back" onclick="goTo('map')">←</button>
+    <div>
+      <div class="topbar-badge" id="tb-badge"></div>
+      <div class="topbar-title" id="tb-title"></div>
+    </div>
+  </div>
+  <div class="level-body" id="level-body"></div>
+</div>
+
+<!-- ============================================================
+     TELA 3: TESOURO
+============================================================ -->
+<div id="s-treasure" class="screen">
+  <div class="confetti-layer" id="confetti-layer"></div>
+  <div class="treasure-inner fade-in">
+    <span class="t-trophy">🎁</span>
+    <h1 class="t-title">Você chegou!</h1>
+    <p class="t-sub">📍 Armário da Cozinha</p>
+
+    <div class="t-verse-card">
+      <div class="sec-label">Palavra de Deus</div>
+      <p class="verse-quote">"Graças a Deus pelo seu dom inefável!"</p>
+      <p class="verse-cite">2 Coríntios 9:15</p>
+    </div>
+
+    <div class="t-message-card">
+      Você chegou! E sabe por quê conseguiu? Porque perseverança é a sua marca.
+      Hoje eu quero te dizer: ser seus amigos é um dos maiores presentes que Deus me deu.
+      Você me inspira com sua fé, me fortalece com suas orações e me faz rir como ninguém.
+      Que este ano seja cheio de bênçãos transbordantes, louvor que toca o céu e amor que não tem fim.
+      <span class="t-message-highlight">🎉 Feliz aniversário, menina dos olhos de Deus!</span>
+    </div>
+
+    <button class="btn-back-map" onclick="goTo('map')">← Voltar ao Mapa</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TELA 4: ADMIN — Gerador de QR Code
+============================================================ -->
+<div id="s-admin" class="screen">
+  <h2 class="admin-title">⚙️ Gerar QR Code</h2>
+  <p class="admin-desc">Cole aqui o link onde você hospedou este arquivo. O QR Code será gerado automaticamente.</p>
+
+  <div class="url-box">
+    <div class="url-label">URL do arquivo hospedado</div>
+    <input type="url" class="url-input" id="url-input" placeholder="https://seusite.com/caca-ao-tesouro.html" />
+    <button class="btn-genqr" onclick="generateQR()">🔲 Gerar QR Code</button>
+  </div>
+
+  <div class="qr-result" id="qr-result">
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.8rem;">Escaneie este QR Code para abrir a caça ao tesouro:</p>
+    <img id="qr-img" src="" alt="QR Code">
+    <p class="qr-url-display" id="qr-url-text"></p>
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.8rem;">💡 Tire print e imprima para usar na festa!</p>
+  </div>
+
+  <div class="instructions-card">
+    <h3>📋 Como hospedar gratuitamente</h3>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Acesse <a href="https://github.com" target="_blank"><strong>github.com</strong></a> e crie uma conta gratuita</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Crie um repositório novo chamado <strong>caca-ao-tesouro</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">Clique em <strong>Add file → Upload files</strong> e envie o arquivo <strong>caca-ao-tesouro-final.html</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">Vá em <strong>Settings → Pages → Branch: main</strong> e salve</div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-text">Sua URL será: <strong>https://seunome.github.io/caca-ao-tesouro/caca-ao-tesouro-final.html</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-text">Cole essa URL acima e gere o QR Code!</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goTo('intro')" style="margin-top:0.5rem;">← Voltar ao Início</button>
+</div>
+
+<!-- Botão admin secreto (aparece em todas as telas) -->
+<button class="admin-btn" onclick="goTo('admin')" title="Admin">⚙</button>
+
+<script>
+// ======================================================
+// DADOS DOS NÍVEIS
+// ======================================================
+const LEVELS = [
+  {
+    id: 1,
+    name: 'Nível 1',
+    location: 'Quarto',
+    emoji: '🛏️',
+    verse: '"Graças te dou porque me fizeste de modo especial e admirável. Tuas obras são maravilhosas!"',
+    ref: 'Salmos 139:14',
+    encouragement: 'Você não foi um acidente — foi um projeto de Deus. Cada dom que há em você, cada nota que você entoa no louvor, cada gesto de cuidado que você oferece... tudo isso foi tecido por mãos divinas antes mesmo do mundo existir. Você é obra-prima do Criador! 🌟',
+    riddle: 'Sou o lugar onde os carros descansam e as ferramentas dormem. Não tenho sofá, não tenho mesa de jantar — mas sou parte da casa. O que sou?',
+    answers: ['garagem'],
+    next: 2
+  },
+  {
+    id: 2,
+    name: 'Nível 2',
+    location: 'Garagem',
+    emoji: '🚗',
+    verse: '"Os que esperam no Senhor renovam as suas forças. Voam alto como águias, correm e não ficam exaustos, caminham e não se cansam."',
+    ref: 'Isaías 40:31',
+    encouragement: 'Há momentos em que a vida pesa, os dias são longos e a fé parece tênue — mas você não desiste! Assim como a águia usa a tempestade para subir mais alto, Deus usa cada dificuldade para te elevar a novos níveis. Você não foi feita para rastejar; você foi feita para voar! 🦅',
+    riddle: 'Tenho paredes, mas também tenho janelas que deixam a luz do sol entrar. Sirvo de passagem entre os cômodos da casa — sou longo e conecto tudo. O que sou?',
+    answers: ['corredor', 'hall'],
+    next: 3
+  },
+  {
+    id: 3,
+    name: 'Nível 3',
+    location: 'Corredor',
+    emoji: '🚪',
+    verse: '"O Senhor, o teu Deus, está no meio de ti como herói que salva. Ele se deliciará em ti com alegria, te renovará com o seu amor, exultará por ti com cânticos."',
+    ref: 'Sofonias 3:17',
+    encouragement: 'Pensa nisso: o próprio Deus canta sobre você. Enquanto você louva a Ele na casa do Senhor, Ele também celebra por você nos céus. Seu louvor não é monólogo — é um dueto com o Criador do universo. Que privilégio é esse, mulher de Deus! 🎶',
+    riddle: 'Sou o lugar onde a família se reúne, onde as risadas ecoam e a TV fica ligada. Tenho sofá, tapete e histórias guardadas nas paredes. O que sou?',
+    answers: ['sala', 'sala de estar', 'sala de tv', 'living'],
+    next: 4
+  },
+  {
+    id: 4,
+    name: 'Nível 4',
+    location: 'Sala',
+    emoji: '🛋️',
+    verse: '"Mas vocês são geração escolhida, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus."',
+    ref: '1 Pedro 2:9',
+    encouragement: 'Você não é comum. Você foi separada, escolhida, ungida. Quando você entra na casa do Senhor e levanta as mãos para adorar, os céus prestam atenção. Você carrega uma autoridade espiritual que muitos ainda não reconheceram — mas Deus já colocou o selo real sobre a sua vida. Ande como a realeza que você é! 👑',
+    riddle: 'Estou no coração da casa onde os aromas tomam conta do ar. Dentro de mim há armários — e em um deles especial, há algo guardado só para você. O que sou?',
+    answers: ['cozinha'],
+    next: 'treasure'
+  }
+];
+
+// ======================================================
+// ESTADO
+// ======================================================
+let state = {
+  current: null,
+  completed: [],
+  currentScreen: 'intro'
+};
+
+// Carrega progresso salvo
+try {
+  const saved = localStorage.getItem('ctt_progress');
+  if (saved) state.completed = JSON.parse(saved);
+} catch(e) {}
+
+function saveProgress() {
+  try { localStorage.setItem('ctt_progress', JSON.stringify(state.completed)); } catch(e) {}
+}
+
+// ======================================================
+// NAVEGAÇÃO
+// ======================================================
+function goTo(screen) {
+  // esconde todas
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('s-' + screen);
+  if (!el) return;
+  el.classList.add('active');
+  state.currentScreen = screen;
+
+  if (screen === 'map') renderMap();
+  if (screen === 'treasure') startTreasure();
+  
+  // scroll pro topo
+  el.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+// ======================================================
+// MAPA
+// ======================================================
+function renderMap() {
+  // Progress track
+  const track = document.getElementById('progress-track');
+  track.innerHTML = '';
+  const ids = [1, 2, 3, 4, 'treasure'];
+  ids.forEach((id, i) => {
+    if (i > 0) {
+      const line = document.createElement('div');
+      const prevDone = state.completed.includes(ids[i-1]);
+      line.className = 'p-line' + (prevDone ? ' done' : '');
+      track.appendChild(line);
+    }
+    const node = document.createElement('div');
+    const done = state.completed.includes(id);
+    node.className = 'p-node' + (id === 'treasure' ? ' treasure' : '') + (done ? ' done' : '');
+    node.textContent = done ? '✓' : (id === 'treasure' ? '⭐' : id);
+    track.appendChild(node);
+  });
+
+  // Cards
+  const list = document.getElementById('levels-list');
+  list.innerHTML = '';
+
+  LEVELS.forEach(lvl => {
+    const done = state.completed.includes(lvl.id);
+    const card = document.createElement('div');
+    card.className = 'lvl-card fade-in' + (done ? ' done' : '');
+    card.innerHTML = `
+      <div class="lvl-icon">${lvl.emoji}</div>
+      <div class="lvl-info">
+        <div class="lvl-name">${lvl.name}</div>
+        <div class="lvl-loc">📍 ${lvl.location}</div>
+      </div>
+      <div class="lvl-arrow">${done ? '✅' : '›'}</div>
+    `;
+    card.onclick = () => openLevel(lvl.id);
+    list.appendChild(card);
+  });
+
+  // Tesouro final
+  const tDone = state.completed.includes('treasure');
+  const tc = document.createElement('div');
+  tc.className = 'lvl-card treasure-card fade-in' + (tDone ? ' done' : '');
+  tc.innerHTML = `
+    <div class="lvl-icon">⭐</div>
+    <div class="lvl-info">
+      <div class="lvl-name">Tesouro Final</div>
+      <div class="lvl-loc">📍 Cozinha</div>
+    </div>
+    <div class="lvl-arrow">${tDone ? '🏆' : '🔒'}</div>
+  `;
+  tc.onclick = () => goTo('treasure');
+  list.appendChild(tc);
+}
+
+// ======================================================
+// NÍVEL
+// ======================================================
+function openLevel(id) {
+  state.current = LEVELS.find(l => l.id === id);
+  if (!state.current) return;
+  const lvl = state.current;
+
+  document.getElementById('tb-badge').textContent = `Nível ${lvl.id}  ·  ${lvl.location}`;
+  document.getElementById('tb-title').textContent = `${lvl.emoji} ${lvl.name}`;
+
+  const isLast = lvl.next === 'treasure';
+  const alreadyDone = state.completed.includes(lvl.id);
+
+  document.getElementById('level-body').innerHTML = `
+    <div class="fade-in">
+      <div class="sec-label">Palavra de Deus</div>
+      <div class="verse-card">
+        <p class="verse-quote">${lvl.verse}</p>
+        <p class="verse-cite">${lvl.ref}</p>
+      </div>
+    </div>
+    <div class="fade-in" style="animation-delay:.08s">
+      <div class="sec-label">Encorajamento</div>
+      <div class="enc-card">
+        <p class="enc-text">${lvl.encouragement}</p>
+      </div>
+    </div>
+    <div class="fade-in" style="animation-delay:.16s">
+      <div class="sec-label">${isLast ? 'Adivinha — Tesouro Final' : 'Adivinha — Próxima Pista'}</div>
+      <div class="riddle-card">
+        <p class="riddle-text">${lvl.riddle}</p>
+        <span class="answer-label">Sua resposta:</span>
+        <input
+          type="text"
+          id="ans-input"
+          class="answer-input${alreadyDone ? ' correct-input' : ''}"
+          placeholder="${alreadyDone ? '✓ Já respondida corretamente!' : 'Digite aqui...'}"
+          value="${alreadyDone ? '' : ''}"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          ${alreadyDone ? 'disabled' : ''}
+        >
+        <button
+          id="ans-btn"
+          class="btn-verify"
+          onclick="checkAnswer()"
+          ${alreadyDone ? 'disabled' : ''}
+        >${alreadyDone ? '✓ Concluído' : '✓ Verificar Resposta'}</button>
+        <div class="feedback-box${alreadyDone ? ' show-correct' : ''}" id="feedback-box">
+          ${alreadyDone ? '✅ Já concluído! Vá para: <strong>' + getNextLabel(lvl) + '</strong>' : ''}
+        </div>
+      </div>
+    </div>
+    <div style="height:1rem"></div>
+  `;
+
+  // enter no teclado
+  const inp = document.getElementById('ans-input');
+  if (inp) inp.addEventListener('keypress', e => { if (e.key === 'Enter') checkAnswer(); });
+
+  goTo('level');
+}
+
+function normalize(s) {
+  return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+}
+
+function checkAnswer() {
+  const lvl = state.current;
+  if (!lvl) return;
+
+  const inp = document.getElementById('ans-input');
+  const fb = document.getElementById('feedback-box');
+  const btn = document.getElementById('ans-btn');
+  if (!inp || !fb) return;
+
+  const val = normalize(inp.value);
+  if (!val) { shake(inp); return; }
+
+  const correct = lvl.answers.some(a => {
+    const norm = normalize(a);
+    return val === norm || val.includes(norm) || norm.includes(val);
+  });
+
+  fb.className = 'feedback-box';
+
+  if (correct) {
+    fb.className = 'feedback-box show-correct';
+    fb.innerHTML = `🎉 Correto! Vá para: <strong>${getNextLabel(lvl)}</strong>`;
+    inp.className = 'answer-input correct-input';
+    inp.disabled = true;
+    btn.disabled = true;
+    btn.textContent = '✓ Correto!';
+
+    if (!state.completed.includes(lvl.id)) {
+      state.completed.push(lvl.id);
+      saveProgress();
+    }
+
+    setTimeout(() => {
+      if (lvl.next === 'treasure') goTo('treasure');
+      else openLevel(lvl.next);
+    }, 1600);
+  } else {
+    fb.className = 'feedback-box show-wrong';
+    fb.innerHTML = '🤔 Não é isso! Leia a adivinha com atenção e tente novamente.';
+    inp.className = 'answer-input wrong-input';
+    shake(inp);
+    setTimeout(() => {
+      inp.className = 'answer-input';
+      inp.focus();
+    }, 600);
+  }
+}
+
+function getNextLabel(lvl) {
+  if (lvl.next === 'treasure') return '🏆 Tesouro — Cozinha';
+  const n = LEVELS.find(l => l.id === lvl.next);
+  return n ? `${n.emoji} ${n.location}` : '';
+}
+
+function shake(el) {
+  el.style.animation = 'none';
+  el.style.transform = 'translateX(-6px)';
+  setTimeout(() => { el.style.transform = 'translateX(6px)'; }, 80);
+  setTimeout(() => { el.style.transform = 'translateX(-4px)'; }, 160);
+  setTimeout(() => { el.style.transform = 'translateX(4px)'; }, 240);
+  setTimeout(() => { el.style.transform = 'translateX(0)'; }, 320);
+}
+
+// ======================================================
+// TESOURO
+// ======================================================
+function startTreasure() {
+  if (!state.completed.includes('treasure')) {
+    state.completed.push('treasure');
+    saveProgress();
+  }
+  spawnConfetti();
+}
+
+function spawnConfetti() {
+  const layer = document.getElementById('confetti-layer');
+  layer.innerHTML = '';
+  const colors = ['#C9A84C','#E8C97A','#8B3A62','#4A7FA5','#FFD700','#F0EAD6','#FF9FAA'];
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-p';
+    const size = 5 + Math.random() * 7;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${-20 - Math.random()*30}px;
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-duration:${2.5+Math.random()*3}s;
+      animation-delay:${Math.random()*2.5}s;
+    `;
+    layer.appendChild(p);
+  }
+}
+
+// ======================================================
+// ADMIN — QR CODE
+// ======================================================
+function generateQR() {
+  const url = document.getElementById('url-input').value.trim();
+  if (!url || !url.startsWith('http')) {
+    alert('Por favor, cole uma URL válida começando com http:// ou https://');
+    return;
+  }
+  const encoded = encodeURIComponent(url);
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encoded}&bgcolor=ffffff&color=000000&qzone=2`;
+  const img = document.getElementById('qr-img');
+  img.src = qrUrl;
+  document.getElementById('qr-url-text').textContent = url;
+  document.getElementById('qr-result').classList.add('show');
+}
+
+// ======================================================
+// ESTRELAS DE FUNDO
+// ======================================================
+function createStars() {
+  const cont = document.getElementById('stars-cont');
+  if (!cont) return;
+  for (let i = 0; i < 35; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const sz = 1 + Math.random() * 2.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      width:${sz}px;height:${sz}px;
+      animation-delay:${Math.random()*4}s;
+      animation-duration:${2+Math.random()*3}s;
+    `;
+    cont.appendChild(s);
+  }
+}
+
+createStars();
+</script>
+</body>
+</html>
